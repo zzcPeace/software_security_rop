@@ -1,0 +1,9 @@
+.venv/
+environment/cache/
+# Runtime libraries are required for clone-based reproduction; keep them trackable.
+**/build/*
+!**/build/.gitkeep
+__pycache__/
+*.pyc
+core
+core.*

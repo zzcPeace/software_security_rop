@@ -1,0 +1,2 @@
+lib32asan8: unstripped-binary-or-object
+lib32asan8: symbols-file-contains-current-version-with-debian-revision

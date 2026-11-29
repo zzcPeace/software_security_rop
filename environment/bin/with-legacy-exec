@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Explicit per-process compatibility mode for the historical shellcode lesson.
+# This does not disable ASLR or change any host sysctl.
+set -euo pipefail
+if [[ $# -eq 0 ]]; then
+  printf 'Usage: with-legacy-exec PROGRAM [ARGS...]\n' >&2
+  exit 2
+fi
+exec /usr/bin/setarch i386 --read-implies-exec "$@"

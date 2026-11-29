@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Launch an unmodified dynamically linked i386 ELF through the local loader.
+set -euo pipefail
+ENV_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ $# -eq 0 ]]; then
+  printf 'Usage: run32 DYNAMIC_I386_ELF [ARGS...]\n' >&2
+  exit 2
+fi
+exec "$ENV_ROOT/sysroot/usr/lib32/ld-linux.so.2" \
+  --library-path "$ENV_ROOT/sysroot/usr/lib32" "$@"

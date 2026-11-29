@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ENV_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SYSROOT="$ENV_ROOT/sysroot"
+exec /usr/bin/gcc -m32 --sysroot="$SYSROOT" \
+  -isystem "$SYSROOT/usr/include/x86_64-linux-gnu" \
+  -B"$SYSROOT/usr/lib/gcc/x86_64-linux-gnu/13/32/" \
+  -B"$SYSROOT/usr/lib32/" \
+  -L"$SYSROOT/usr/lib/gcc/x86_64-linux-gnu/13/32" \
+  -L"$SYSROOT/usr/lib32" \
+  -Wl,--dynamic-linker,"$SYSROOT/usr/lib32/ld-linux.so.2" \
+  -Wl,-rpath,"$SYSROOT/usr/lib32" "$@"

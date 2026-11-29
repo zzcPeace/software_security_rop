@@ -1,0 +1,3 @@
+pwntools==4.15.1
+pyelftools==0.33
+ROPGadget==7.7
