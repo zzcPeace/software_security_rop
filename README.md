@@ -2,8 +2,6 @@
 
 代码仓库：[software_security_rop](https://github.com/zzcPeace/software_security_rop)
 
-实验报告：[魏松岭_202628013229080_ex2A_report.docx](docs/魏松岭_202628013229080_ex2A_report.docx)
-
 本实验从程序正常运行开始，逐步完成 ELF 与源码分析、GDB 栈帧观察，以及六种控制流利用。五道基础题分别演示 ret2text、ret2libc1、ret2shellcode、ret2libc2 和 ret2syscall；中级题 level5 演示 ret2csu。
 
 | 题目 | 主要观察内容 | 利用成功的判据 |
