@@ -15,11 +15,16 @@
 
 ## 1. 获取项目并准备环境
 
-复现环境为 Ubuntu 24.04 x86-64，需要 Python 3.12（含 `venv` 支持）、`/usr/bin/setarch`，以及内核对 i386 ELF 的执行支持。初始化时需要网络访问以安装 Python 依赖。进入项目根目录后运行：
+复现环境为 Ubuntu 24.04 x86-64，需要 Python 3.12、可用的 `venv` 模块、`/usr/bin/setarch`，以及内核对 i386 ELF 的执行支持。初始化时需要网络访问以安装 Python 依赖。若 Python 3.12 缺少 `ensurepip`，初始化脚本会尝试用另一套带 pip 的 Python 为虚拟环境安装 pip；如果找不到这样的解释器，可安装 `python3.12-venv`，或通过 `PIP_BOOTSTRAP_PYTHON` 指定带 pip 的 Python。
 
 ```bash
 git clone https://github.com/zzcPeace/software_security_rop.git
 cd software_security_rop
+```
+
+首次准备环境时，单独运行初始化脚本。等待脚本结束并确认出现 `PASS: 6 runnable copies; all 13 original files and metadata unchanged` 后，再继续下面的环境激活步骤。如果初始化报错，先处理错误，不要继续执行后续命令。不要将初始化命令和后续命令一次性粘贴运行。
+
+```bash
 bash environment/bootstrap.sh
 ```
 
@@ -32,7 +37,9 @@ bash environment/bootstrap.sh
 ```bash
 source environment/activate.sh
 python --version
+python -c 'import sys; print(sys.executable)'
 python -m pip check
+gdb --version
 ```
 
 `environment/run.sh` 可为单条命令启用相同环境。先检查 ret2text 的文件类型、保护属性、`main` 反汇编和普通输入：
@@ -116,6 +123,8 @@ nexti
 ./classroom/run_all_exploits.sh
 ```
 
+该脚本依次运行六题，并将完整终端输出写入 `classroom/exploit-results/latest.log`；每次运行都会覆盖该日志。
+
 解释每条利用链时，应将填充长度、覆盖的返回地址、ROP 参数和程序输出逐项对应：
 
 - ret2text 将返回地址改为 `secure`，并处理题目中的随机数比较。
@@ -127,4 +136,4 @@ nexti
 
 ## 6. 题目来源
 
-原题文件来自 `ctf-wiki/ctf-challenges` 的提交 `18d67d158d0729fca20597723c763f475f7968cd`。ROP 概念与题目背景可参阅 [CTF Wiki 基础 ROP](https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/basic-rop/) 和 [CTF Wiki 中级 ROP](https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/medium-rop/)。详细实验步骤、GDB 观察和截图见[实验报告](docs/魏松岭_202628013229080_ex2A_report.docx)。
+原题文件来自 `ctf-wiki/ctf-challenges` 的提交 `18d67d158d0729fca20597723c763f475f7968cd`。ROP 概念与题目背景可参阅 [CTF Wiki 基础 ROP](https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/basic-rop/) 和 [CTF Wiki 中级 ROP](https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/medium-rop/)。详细实验步骤、GDB 观察和截图见单独提交的实验报告。

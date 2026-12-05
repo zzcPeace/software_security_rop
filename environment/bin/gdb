@@ -2,6 +2,7 @@
 set -euo pipefail
 ENV_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 exec /usr/bin/env -u PYTHONHOME -u PYTHONPATH \
+  PYTHONDONTWRITEBYTECODE=1 \
   LD_LIBRARY_PATH="$ENV_ROOT/sysroot/usr/lib/x86_64-linux-gnu" \
   "$ENV_ROOT/sysroot/usr/bin/gdb" \
   --data-directory="$ENV_ROOT/sysroot/usr/share/gdb" \

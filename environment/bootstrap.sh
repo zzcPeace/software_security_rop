@@ -29,7 +29,33 @@ for runtime_file in \
   fi
 done
 
-"$PYTHON_BIN" -m venv .venv
-.venv/bin/python -m pip install -r environment/requirements.txt
-.venv/bin/python -m pip check
+if "$PYTHON_BIN" -m ensurepip --version >/dev/null 2>&1; then
+  "$PYTHON_BIN" -m venv .venv
+  .venv/bin/python -m pip install -r environment/requirements.txt
+  .venv/bin/python -m pip check
+else
+  printf 'ensurepip is unavailable for %s; creating a venv and bootstrapping pip from another interpreter.\n' "$PYTHON_BIN"
+  "$PYTHON_BIN" -m venv --without-pip .venv
+
+  PIP_BOOTSTRAP_PYTHON="${PIP_BOOTSTRAP_PYTHON:-}"
+  if [[ -z "$PIP_BOOTSTRAP_PYTHON" ]]; then
+    for candidate in python python3 python3.13 python3.12; do
+      if command -v "$candidate" >/dev/null 2>&1 \
+        && "$candidate" -m pip --version >/dev/null 2>&1; then
+        PIP_BOOTSTRAP_PYTHON="$candidate"
+        break
+      fi
+    done
+  fi
+  if [[ -z "$PIP_BOOTSTRAP_PYTHON" ]] \
+    || ! command -v "$PIP_BOOTSTRAP_PYTHON" >/dev/null 2>&1 \
+    || ! "$PIP_BOOTSTRAP_PYTHON" -m pip --version >/dev/null 2>&1; then
+    printf 'Could not find a Python interpreter with pip to bootstrap .venv.\n' >&2
+    printf 'Install python3.12-venv or set PIP_BOOTSTRAP_PYTHON to a Python interpreter with pip.\n' >&2
+    exit 1
+  fi
+
+  "$PIP_BOOTSTRAP_PYTHON" -m pip --python .venv/bin/python install pip -r environment/requirements.txt
+  "$PIP_BOOTSTRAP_PYTHON" -m pip --python .venv/bin/python check
+fi
 .venv/bin/python environment/prepare_classroom.py
